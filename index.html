@@ -324,7 +324,16 @@ body{padding:12px}
 .cracked-software-links.free-position .cracked-software-link[style*="left"]{max-width:calc(100% - 12px)}
 .cracked-software-page.animation-off #crackedMatrixCanvas{opacity:0}
 @media(max-width:520px){.cracked-software-controls{gap:7px}.cracked-control-btn{padding:9px 10px;font-size:11px}.cracked-software-links.free-position .cracked-software-link{width:calc(100% - 12px)}}
-@media(prefers-reduced-motion:reduce){#crackedMatrixCanvas{display:none}}
+/* Cross-device canvas rendering and independent pointer dragging */
+#crackedMatrixCanvas{display:block!important;visibility:visible!important;pointer-events:none!important;will-change:contents}
+.cracked-software-inner{position:relative!important;}
+.cracked-software-links.free-position{position:relative!important;display:block!important;width:100%;min-height:140px;padding:0!important;overflow:visible!important;}
+.cracked-software-links.free-position .cracked-software-link{position:absolute!important;max-width:calc(100% - 8px);margin:0!important;touch-action:none!important;-webkit-user-drag:none;}
+.cracked-software-link{touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none;}
+.cracked-software-page.animation-off #crackedMatrixCanvas{opacity:0!important}
+@media(max-width:600px){.cracked-software-links.free-position .cracked-software-link{max-width:calc(100% - 8px);}}
+
+
 
 </style>
 
@@ -1671,49 +1680,108 @@ function openMasterPromptPage(){
  page.scrollTop=0;
 }
 
-/* CRACKED SOFTWARE MATRIX EFFECT + FREE LINK DRAG + RESET */
-let crackedMatrixFrame=0, crackedMatrixRunning=false, crackedMatrixColumns=[], crackedMatrixCtx=null;
+/* CRACKED SOFTWARE MATRIX + CROSS-DEVICE INDIVIDUAL LINK DRAG */
+let crackedMatrixFrame=0, crackedMatrixRunning=false, crackedMatrixColumns=[], crackedMatrixCtx=null, crackedMatrixResizeHandler=null;
 const CRACKED_PAGE_STATE_KEY='rkMediaCrackedSoftwarePageState_v1';
 function initCrackedMatrix(){
  const canvas=document.getElementById('crackedMatrixCanvas');
- if(!canvas||canvas.dataset.ready==='1')return;
- canvas.dataset.ready='1';crackedMatrixCtx=canvas.getContext('2d');
- const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';crackedMatrixCtx.setTransform(dpr,0,0,dpr,0,0);const count=Math.ceil(innerWidth/17);crackedMatrixColumns=Array.from({length:count},()=>Math.random()*-innerHeight/17);};
- resize();window.addEventListener('resize',resize,{passive:true});
- const draw=()=>{if(!crackedMatrixRunning)return;const w=innerWidth,h=innerHeight;crackedMatrixCtx.fillStyle='rgba(0,5,2,0.075)';crackedMatrixCtx.fillRect(0,0,w,h);crackedMatrixCtx.fillStyle='#00ff65';crackedMatrixCtx.font='14px monospace';for(let i=0;i<crackedMatrixColumns.length;i++){const y=crackedMatrixColumns[i]*17;const glyph=String.fromCharCode(0x30A0+Math.floor(Math.random()*96));crackedMatrixCtx.fillText(glyph,i*17,y);if(y>h&&Math.random()>.975)crackedMatrixColumns[i]=0;crackedMatrixColumns[i]+=0.72+Math.random()*0.6;}crackedMatrixFrame=requestAnimationFrame(draw);};
+ if(!canvas)return;
+ if(!canvas.dataset.ready){
+  crackedMatrixCtx=canvas.getContext('2d',{alpha:true});
+  if(!crackedMatrixCtx)return;
+  canvas.dataset.ready='1';
+  const resize=()=>{
+   const rect=canvas.getBoundingClientRect(),w=Math.max(1,rect.width||window.innerWidth),h=Math.max(1,rect.height||window.innerHeight);
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   crackedMatrixCtx.setTransform(dpr,0,0,dpr,0,0);
+   crackedMatrixColumns=Array.from({length:Math.ceil(w/18)},()=>Math.random()*-h/18);
+  };
+  crackedMatrixResizeHandler=resize;window.addEventListener('resize',resize,{passive:true});resize();
+ }
+ const draw=()=>{
+  if(!crackedMatrixRunning||!crackedMatrixCtx)return;
+  const canvas=document.getElementById('crackedMatrixCanvas');
+  const w=canvas.width/(Math.min(window.devicePixelRatio||1,2)),h=canvas.height/(Math.min(window.devicePixelRatio||1,2));
+  crackedMatrixCtx.fillStyle='rgba(0,5,2,0.10)';crackedMatrixCtx.fillRect(0,0,w,h);
+  crackedMatrixCtx.font='14px Consolas, Monaco, "Courier New", monospace';
+  for(let i=0;i<crackedMatrixColumns.length;i++){
+   const y=crackedMatrixColumns[i]*18;
+   crackedMatrixCtx.fillStyle=Math.random()>.92?'#baffce':'#00ff65';
+   const glyph=String.fromCharCode(0x30A0+Math.floor(Math.random()*96));
+   crackedMatrixCtx.fillText(glyph,i*18,y);
+   if(y>h&&Math.random()>.975)crackedMatrixColumns[i]=0;
+   crackedMatrixColumns[i]+=.65+Math.random()*.8;
+  }
+  crackedMatrixFrame=requestAnimationFrame(draw);
+ };
  canvas._start=()=>{if(crackedMatrixRunning)return;crackedMatrixRunning=true;crackedMatrixFrame=requestAnimationFrame(draw);};
- canvas._stop=()=>{crackedMatrixRunning=false;cancelAnimationFrame(crackedMatrixFrame);};
+ canvas._stop=()=>{crackedMatrixRunning=false;if(crackedMatrixFrame)cancelAnimationFrame(crackedMatrixFrame);crackedMatrixFrame=0;};
 }
 function toggleCrackedMatrixAnimation(force){
  const page=document.getElementById('crackedSoftwarePage'),canvas=document.getElementById('crackedMatrixCanvas'),button=document.getElementById('crackedAnimationToggle');if(!page||!canvas||!button)return;
  const on=typeof force==='boolean'?force:page.classList.contains('animation-off');
  page.classList.toggle('animation-off',!on);button.textContent=on?'MATRIX: ON':'MATRIX: OFF';button.setAttribute('aria-pressed',String(on));
- initCrackedMatrix();if(on)canvas._start?.();else canvas._stop?.();saveCrackedPageState();
+ initCrackedMatrix();if(on&&page.classList.contains('open'))canvas._start?.();else canvas._stop?.();saveCrackedPageState();
 }
 function saveCrackedPageState(){
  const page=document.getElementById('crackedSoftwarePage'),area=page?.querySelector('.cracked-software-links');if(!page||!area)return;
  const links=[...area.querySelectorAll('.cracked-software-link')].map(a=>({href:a.href,left:a.style.left||'',top:a.style.top||'',width:a.style.width||''}));
- try{localStorage.setItem(CRACKED_PAGE_STATE_KEY,JSON.stringify({animation:!page.classList.contains('animation-off'),free:area.classList.contains('free-position'),links,language:document.getElementById('crackedWarningText')?.lang||'en'}));}catch(e){}
+ try{localStorage.setItem(CRACKED_PAGE_STATE_KEY,JSON.stringify({animation:!page.classList.contains('animation-off'),free:area.classList.contains('free-position'),areaHeight:area.style.minHeight||'',links,language:document.getElementById('crackedWarningText')?.lang||'en'}));}catch(e){}
 }
 function restoreCrackedPageState(){
  const page=document.getElementById('crackedSoftwarePage'),area=page?.querySelector('.cracked-software-links');if(!page||!area)return;
  let state=null;try{state=JSON.parse(localStorage.getItem(CRACKED_PAGE_STATE_KEY)||'null')}catch(e){}
  if(state?.free&&Array.isArray(state.links)){
-  area.classList.add('free-position');const map=new Map(state.links.map(x=>[x.href,x]));
-  area.querySelectorAll('.cracked-software-link').forEach(a=>{const pos=map.get(a.href);if(pos){a.style.left=pos.left;a.style.top=pos.top;if(pos.width)a.style.width=pos.width;}});
+  area.classList.add('free-position');if(state.areaHeight)area.style.minHeight=state.areaHeight;
+  const map=new Map(state.links.map(x=>[x.href,x]));
+  area.querySelectorAll('.cracked-software-link').forEach(a=>{const pos=map.get(a.href);if(pos){a.style.position='absolute';a.style.left=pos.left;a.style.top=pos.top;if(pos.width)a.style.width=pos.width;}});
  }
  toggleCrackedMatrixAnimation(state?.animation!==false);
- if(state?.language==='ml'){const b=document.getElementById('crackedWarningTranslate');if(document.getElementById('crackedWarningText')?.lang==='en')toggleCrackedWarningLanguage();}
+ if(state?.language==='ml'&&document.getElementById('crackedWarningText')?.lang==='en')toggleCrackedWarningLanguage();
 }
 function enableCrackedLinkDragging(){
- const page=document.getElementById('crackedSoftwarePage'),inner=page?.querySelector('.cracked-software-inner'),area=page?.querySelector('.cracked-software-links');if(!page||!inner||!area||page.dataset.dragReady==='1')return;page.dataset.dragReady='1';
- let active=null,startX=0,startY=0,originX=0,originY=0,moved=false;
- const makeFree=()=>{if(area.classList.contains('free-position'))return;const box=inner.getBoundingClientRect();inner.style.minHeight=Math.max(inner.scrollHeight,page.clientHeight)+'px';[...area.querySelectorAll('.cracked-software-link')].forEach(a=>{const r=a.getBoundingClientRect();a.style.left=Math.max(0,r.left-box.left)+'px';a.style.top=Math.max(0,r.top-box.top)+'px';a.style.width=Math.min(r.width,inner.clientWidth-12)+'px';});area.classList.add('free-position');};
- page.addEventListener('pointerdown',e=>{const a=e.target.closest('.cracked-software-link');if(!a||e.button!==0)return;active=a;startX=e.clientX;startY=e.clientY;const r=a.getBoundingClientRect(),b=inner.getBoundingClientRect();originX=r.left-b.left;originY=r.top-b.top;moved=false;});
- page.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(!moved&&Math.hypot(dx,dy)<6)return;if(!moved){makeFree();moved=true;active.classList.add('is-dragging');try{active.setPointerCapture(e.pointerId)}catch(err){}}const maxX=Math.max(0,inner.clientWidth-active.offsetWidth-8),maxY=Math.max(0,Math.max(inner.scrollHeight,page.scrollHeight)-active.offsetHeight-8);active.style.left=Math.max(0,Math.min(maxX,originX+dx))+'px';active.style.top=Math.max(0,Math.min(maxY,originY+dy))+'px';});
- const finish=e=>{if(!active)return;if(moved){e.preventDefault();active.dataset.suppressClick='1';setTimeout(()=>delete active.dataset.suppressClick,250);saveCrackedPageState();}active.classList.remove('is-dragging');active=null;moved=false;};
- page.addEventListener('pointerup',finish);page.addEventListener('pointercancel',finish);
- page.addEventListener('click',e=>{const a=e.target.closest('.cracked-software-link');if(a?.dataset.suppressClick){e.preventDefault();e.stopPropagation();}},true);
+ const page=document.getElementById('crackedSoftwarePage'),area=page?.querySelector('.cracked-software-links');
+ if(!page||!area||page.dataset.dragReady==='1')return;page.dataset.dragReady='1';
+ let active=null,pointerId=null,grabX=0,grabY=0,moved=false;
+ const links=()=>[...area.querySelectorAll('.cracked-software-link')];
+ const makeFree=()=>{
+  if(area.classList.contains('free-position'))return;
+  const box=area.getBoundingClientRect();let maxBottom=0;
+  links().forEach(a=>{const r=a.getBoundingClientRect();a.style.position='absolute';a.style.left=Math.max(0,r.left-box.left)+'px';a.style.top=Math.max(0,r.top-box.top)+'px';a.style.width=Math.min(r.width,Math.max(180,area.clientWidth-12))+'px';maxBottom=Math.max(maxBottom,r.bottom-box.top);});
+  area.classList.add('free-position');area.style.minHeight=Math.max(120,maxBottom+12)+'px';
+ };
+ area.addEventListener('pointerdown',e=>{
+  const a=e.target.closest('.cracked-software-link');if(!a||active)return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  active=a;pointerId=e.pointerId;moved=false;
+  const rect=a.getBoundingClientRect();grabX=e.clientX-rect.left;grabY=e.clientY-rect.top;
+  try{a.setPointerCapture(pointerId)}catch(err){}
+  e.preventDefault();
+ });
+ const move=e=>{
+  if(!active||e.pointerId!==pointerId)return;
+  const dx=e.clientX-(active.getBoundingClientRect().left+grabX),dy=e.clientY-(active.getBoundingClientRect().top+grabY);
+  if(!moved&&Math.hypot(dx,dy)<4)return;
+  if(!moved){makeFree();moved=true;active.classList.add('is-dragging');}
+  const areaRect=area.getBoundingClientRect();
+  const maxX=Math.max(0,area.clientWidth-active.offsetWidth-4);
+  const maxY=Math.max(0,Math.max(area.clientHeight,area.scrollHeight)-active.offsetHeight-4);
+  const left=Math.max(0,Math.min(maxX,e.clientX-areaRect.left-grabX));
+  const top=Math.max(0,Math.min(maxY,e.clientY-areaRect.top-grabY));
+  active.style.left=left+'px';active.style.top=top+'px';
+  area.style.minHeight=Math.max(area.clientHeight,top+active.offsetHeight+12)+'px';
+  e.preventDefault();
+ };
+ const finish=e=>{
+  if(!active||e.pointerId!==pointerId)return;
+  const item=active;if(moved){item.dataset.suppressClick='1';saveCrackedPageState();}
+  item.classList.remove('is-dragging');try{if(item.hasPointerCapture(pointerId))item.releasePointerCapture(pointerId)}catch(err){}
+  active=null;pointerId=null;moved=false;
+ };
+ area.addEventListener('pointermove',move,{passive:false});
+ area.addEventListener('pointerup',finish);area.addEventListener('pointercancel',finish);area.addEventListener('lostpointercapture',finish);
+ area.addEventListener('click',e=>{const a=e.target.closest('.cracked-software-link');if(a?.dataset.suppressClick){e.preventDefault();e.stopPropagation();delete a.dataset.suppressClick;}},true);
 }
 function resetCrackedSoftwarePage(){
  const page=document.getElementById('crackedSoftwarePage'),area=page?.querySelector('.cracked-software-links');if(!page||!area)return;
