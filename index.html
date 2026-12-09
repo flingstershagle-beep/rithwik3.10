@@ -135,6 +135,9 @@ body{padding:12px}
 
 
 /* Distinctive color treatment for every folder card */
+/* Each category card uses its own unique --glow value for its border. */
+.category{border-color:var(--glow)!important}
+
 .category{background:linear-gradient(120deg,color-mix(in srgb,var(--glow) 23%,#151020),color-mix(in srgb,var(--glow) 8%,#100d19) 58%,#ffffff08);}
 .graphic-design-panel{padding:13px;background:linear-gradient(145deg,#21152f,#111522);border-color:#C084FC;box-shadow:0 0 22px #C084FC33;}
 .gd-subfolder{margin:0 0 10px;}
@@ -355,7 +358,7 @@ body{padding:12px}
 <p>Your collection of useful websites in one place.</p>
 <input class="search" id="search" oninput="searchSites()" placeholder="Search websites or categories..." type="search"/>
 <div aria-label="Search results" class="search-results" hidden="" id="searchResults" role="listbox"></div>
-<p class="rating-guide">ESTIMATED POPULARITY INDEX (0–100) · BASED ON PUBLIC WEBSITE-TRAFFIC SIGNALS · NOT AN ACTUAL SHARE OF ALL INTERNET USERS</p></section>
+<p class="rating-guide">ESTIMATED POPULARITY INDEX (0–100) · INDICATIVE ESTIMATES, NOT LIVE ANALYTICS OR AN ACTUAL SHARE OF USERS</p></section>
 <section class="favorites-section" id="favoritesSection">
 <button aria-controls="favoritesContent" aria-expanded="false" class="favorites-toggle" id="favoritesToggle" type="button">
 <span>⭐ MY FAVORITES <span id="favoritesCount">(0)</span></span>
@@ -383,8 +386,17 @@ body{padding:12px}
 
 
 
-<a class="site" href="https://fastdl.app/en5IW" rel="noopener noreferrer" target="_blank"><span>FastDL<small>fastdl.app</small></span><span aria-label="Estimated popularity score 82 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">82%</span><span class="arrow">↗</span></a><a class="site" href="https://indown.io/en5" rel="noopener noreferrer" target="_blank"><span>InDown<small>indown.io</small></span><span aria-label="Estimated popularity score 55 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">55%</span><span class="arrow">↗</span></a><a class="site" href="https://grabfy.com/" rel="noopener noreferrer" target="_blank"><span>GrabFY<small>grabfy.com</small></span><span aria-label="Estimated popularity score 33 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">33%</span><span class="arrow">↗</span></a><a class="site" href="https://www.snapgram.io/" rel="noopener noreferrer" target="_blank"><span>SnapGram<small>snapgram.io</small></span><span aria-label="Estimated popularity score 29 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">29%</span><span class="arrow">↗</span></a></div>
-</section><section class="group">
+<a class="site" href="https://fastdl.app/en5IW" rel="noopener noreferrer" target="_blank"><span>FastDL<small>fastdl.app</small></span><span aria-label="Estimated popularity score 82 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">82%</span><span class="arrow">↗</span></a><a class="site" href="https://indown.io/en5" rel="noopener noreferrer" target="_blank"><span>InDown<small>indown.io</small></span><span aria-label="Estimated popularity score 55 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">55%</span><span class="arrow">↗</span></a><a class="site" href="https://grabfy.com/" rel="noopener noreferrer" target="_blank"><span>GrabFY<small>grabfy.com</small></span><span aria-label="Estimated popularity score 33 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">33%</span><span class="arrow">↗</span></a><a class="site" href="https://www.snapgram.io/" rel="noopener noreferrer" target="_blank"><span>SnapGram<small>snapgram.io</small></span><span aria-label="Estimated popularity score 29 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">29%</span><span class="arrow">↗</span></a><div class="gd-subfolder">
+<button class="category gd-category" onclick="toggle(this)" style="--glow:#C084FC" type="button">👤<h2>Anonymous Viewers</h2><p>Anonymous Instagram viewing tools.</p><span class="count">03 WEBSITES · VIEW LIST</span></button>
+<div class="panel">
+<a class="site" href="https://anonyig.com/en2/" rel="noopener noreferrer" target="_blank"><span>AnonyIG<small>anonyig.com</small></span><span aria-label="Estimated popularity score 100 out of 100" class="site-score" title="Estimated relative popularity index based on publicly available website-traffic estimates; not a share of all internet users.">100%</span><span class="arrow">↗</span></a>
+<a class="site" href="https://dumpor.io/" rel="noopener noreferrer" target="_blank"><span>Dumpor<small>dumpor.io</small></span><span aria-label="Estimated popularity score 1 out of 100" class="site-score" title="Estimated relative popularity index based on publicly available website-traffic estimates; not a share of all internet users.">1%</span><span class="arrow">↗</span></a>
+<a class="site" href="https://imginn.com/" rel="noopener noreferrer" target="_blank"><span>Imginn<small>imginn.com</small></span><span aria-label="Estimated popularity score 47 out of 100" class="site-score" title="Estimated relative popularity index based on publicly available website-traffic estimates; not a share of all internet users.">47%</span><span class="arrow">↗</span></a>
+</div>
+</div>
+</div>
+</section>
+<section class="group">
 <button class="category" onclick="toggle(this)" style="--glow:#FF3D8D" type="button">📘<h2>Facebook Video Downloader</h2><p>Download Facebook videos with these tools.</p><span class="count">02 WEBSITES · VIEW LIST</span></button>
 <div class="panel">
 
@@ -440,8 +452,13 @@ body{padding:12px}
 
 
 <a class="site" href="https://www.photopea.com/" rel="noopener noreferrer" target="_blank"><span>Photopea<small>photopea.com</small></span><span aria-label="Estimated popularity score 90 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">90%</span><span class="arrow">↗</span></a><a class="site" href="https://kleki.com/" rel="noopener noreferrer" target="_blank"><span>Kleki<small>kleki.com</small></span><span aria-label="Estimated popularity score 37 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">37%</span><span class="arrow">↗</span></a></div>
+</section><section class="group online-tools-group">
+<button class="category" onclick="toggle(this)" style="--glow:#06B6D4" type="button">🧰<h2>Online Tools &amp; Utilities</h2><p>Browser-based AI, image, video, PDF, text and developer tools.</p><span class="count">01 WEBSITE · VIEW LIST</span></button>
+<div class="panel">
+<a class="site" href="https://www.toolfk.com/" rel="noopener noreferrer" target="_blank"><span>ToolFK<small>toolfk.com · AI, image/video and online utilities</small></span><span aria-label="Estimated popularity score 35 out of 100" class="site-score" title="Estimated popularity index; indicative only, not a measured share of users.">35%</span><span class="arrow">↗</span></a>
+</div>
 </section><section class="group graphic-design-main">
-<button class="category" onclick="toggle(this)" style="--glow:#A78BFA" type="button">🎨<h2>Graphic Design</h2><p>Fonts, design inspiration, color palettes and stock images.</p><span class="count">05 SUBFOLDERS · VIEW LIST</span></button>
+<button class="category" onclick="toggle(this)" style="--glow:#A78BFA" type="button">🎨<h2>Graphic Design</h2><p>Fonts, design inspiration, color palettes and stock images.</p><span class="count">21 WEBSITES · VIEW LIST</span></button>
 <div class="panel graphic-design-panel">
 <div class="gd-subfolder">
 <button class="category gd-category" onclick="toggle(this)" style="--glow:#EC4899" type="button">🔤<h2>Fonts &amp; Typography</h2><p>Font libraries and typefaces.</p><span class="count">04 WEBSITES · VIEW LIST</span></button>
@@ -463,7 +480,7 @@ body{padding:12px}
 <a class="site" href="https://www.pinterest.com/" rel="noopener noreferrer" target="_blank"><span>Pinterest<small>pinterest.com</small></span><span aria-label="Estimated popularity score 99 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">99%</span><span class="arrow">↗</span></a><a class="site" href="https://www.behance.net/" rel="noopener noreferrer" target="_blank"><span>Behance<small>behance.net</small></span><span aria-label="Estimated popularity score 96 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">96%</span><span class="arrow">↗</span></a><a class="site" href="https://dribbble.com/" rel="noopener noreferrer" target="_blank"><span>Dribbble<small>dribbble.com</small></span><span aria-label="Estimated popularity score 92 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">92%</span><span class="arrow">↗</span></a><a class="site" href="https://www.awwwards.com/" rel="noopener noreferrer" target="_blank"><span>Awwwards<small>awwwards.com</small></span><span aria-label="Estimated popularity score 73 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">73%</span><span class="arrow">↗</span></a><a class="site" href="https://mobbin.com/" rel="noopener noreferrer" target="_blank"><span>Mobbin<small>mobbin.com</small></span><span aria-label="Estimated popularity score 59 out of 100" class="site-score" title="Estimated popularity index from public website-traffic and popularity signals; not a share of all internet users.">59%</span><span class="arrow">↗</span></a></div>
 </div>
 <div class="gd-subfolder">
-<button class="category gd-category" onclick="toggle(this)" style="--glow:#22C55E" type="button">🌈<h2>Color Palettes &amp; Generators</h2><p>Color combinations and palette inspiration.</p><span class="count">05 WEBSITES · VIEW LIST</span></button>
+<button class="category gd-category" onclick="toggle(this)" style="--glow:#22C55E" type="button">🌈<h2>Color Palettes &amp; Generators</h2><p>Color combinations and palette inspiration.</p><span class="count">06 WEBSITES · VIEW LIST</span></button>
 <div class="panel gd-links">
 
 
@@ -566,7 +583,7 @@ body{padding:12px}
 <button class="category master-prompt-folder" onclick="openMasterPromptPage()" style="--glow:#C47A3D" type="button">🗂️<h2>Master Prompt Repository</h2><p>Professional AI prompts with copy tools and Malayalam / English descriptions.</p><span class="count">06 PROMPTS · OPEN REPOSITORY</span></button>
 </section>
 <section class="group cracked-software-group">
-<button class="category cracked-software-folder" onclick="openCrackedSoftwarePage()" style="--glow:#FF4D6D" type="button">💿<h2>Cracked Software</h2><p>Software links collection. Review the warning before visiting.</p><span class="count">01 WEBSITE · OPEN COLLECTION</span></button>
+<button class="category cracked-software-folder" onclick="openCrackedSoftwarePage()" style="--glow:#FF4D6D" type="button">💿<h2>Cracked Software</h2><p>Software links collection. Review the warning before visiting.</p><span class="count">03 LINKS · OPEN COLLECTION</span></button>
 </section>
 <section class="suggest">
 <h2>✉ Suggest a Website</h2>
@@ -1033,7 +1050,7 @@ Deliver a practical, photo-specific color-grading guide that tells me exactly wh
  <div class="cracked-software-inner">
   <div class="cracked-software-top">
    <button class="cracked-software-back" onclick="closeCrackedSoftwarePage()" type="button">← BACK TO WEBSITES</button>
-   <span class="cracked-software-count">01 LINK</span>
+   <span class="cracked-software-count">03 LINKS</span>
   </div>
   <div aria-label="Cracked Software page controls" class="cracked-software-controls">
    <button aria-pressed="true" class="cracked-control-btn" id="crackedAnimationToggle" onclick="toggleCrackedMatrixAnimation()" type="button">MATRIX: ON</button>
@@ -1054,9 +1071,22 @@ Deliver a practical, photo-specific color-grading guide that tells me exactly wh
   </div>
   <h2 class="cracked-software-list-heading">✦ Website Links</h2>
   <div class="cracked-software-links">
+   <a class="cracked-software-link" href="https://haxmac.to/" rel="noopener noreferrer" target="_blank">
+    <span class="cracked-link-icon">↗</span>
+    <span class="cracked-link-info"><strong>HaxMac · macOS</strong><small>https://haxmac.to/</small></span>
+    <span aria-label="Estimated popularity score 28 out of 100" class="site-score" title="Estimated popularity index; indicative only, not a measured share of users.">28%</span>
+    <span class="cracked-link-open">OPEN WEBSITE ↗</span>
+   </a>
+   <a class="cracked-software-link" href="https://getintopc.com/" rel="noopener noreferrer" target="_blank">
+    <span class="cracked-link-icon">↗</span>
+    <span class="cracked-link-info"><strong>GetIntoPC · Windows</strong><small>https://getintopc.com/</small></span>
+    <span aria-label="Estimated popularity score 72 out of 100" class="site-score" title="Estimated popularity index; indicative only, not a measured share of users.">72%</span>
+    <span class="cracked-link-open">OPEN WEBSITE ↗</span>
+   </a>
    <a class="cracked-software-link" href="https://filecr.com/home/" rel="noopener noreferrer" target="_blank">
     <span class="cracked-link-icon">↗</span>
     <span class="cracked-link-info"><strong>FileCR</strong><small>https://filecr.com/home/</small></span>
+    <span aria-label="Estimated popularity score 54 out of 100" class="site-score" title="Estimated popularity index; indicative only, not a measured share of users.">54%</span>
     <span class="cracked-link-open">OPEN WEBSITE ↗</span>
    </a>
   </div>
@@ -1146,10 +1176,18 @@ function searchSites(){
    const domain=document.createElement("small");
    domain.textContent=category+" · "+link.href;
    info.append(name,domain);
+   const sourceScore=link.querySelector(".site-score");
+   if(sourceScore){
+    const scoreBadge=sourceScore.cloneNode(true);
+    scoreBadge.classList.add("search-score");
+    result.append(info,scoreBadge);
+   }else{
+    result.append(info);
+   }
    const arrow=document.createElement("span");
    arrow.textContent="↗";
    arrow.setAttribute("aria-hidden","true");
-   result.append(info,arrow);
+   result.append(arrow);
    resultsBox.appendChild(result);
   });
  }
@@ -1314,6 +1352,13 @@ rkMusic.addEventListener("pause",function(){
    const url=document.createElement("a");url.className="favorite-url";
    url.href=item.href;url.target="_blank";url.rel="noopener noreferrer";url.textContent=item.href;
    info.append(category,url);
+   const sourceLink=Array.from(document.querySelectorAll(".panel a.site")).find(link=>link.href===item.href);
+   const sourceScore=sourceLink?.querySelector(".site-score");
+   if(sourceScore){
+    const favoriteScore=sourceScore.cloneNode(true);
+    favoriteScore.classList.add("favorite-score");
+    info.appendChild(favoriteScore);
+   }
    const remove=document.createElement("button");remove.type="button";
    remove.className="remove-favorite";remove.textContent="Remove";
    remove.addEventListener("click",()=>{
